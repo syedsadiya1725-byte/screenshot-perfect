@@ -7,7 +7,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     studioHead(
       "Our Studio Story",
-      "Meet the story and philosophy of The Blush, a fictional luxury Indian bridal and beauty studio.",
+      "Discover The Blush Bridal Studio in Phool Bagh, Baba Nagar, Hyderabad and our approach to bridal makeup, mehendi and personal beauty care.",
       media.studio,
     ),
   component: About,
@@ -24,27 +24,26 @@ function About() {
         <div className="container-studio grid items-center gap-12 md:grid-cols-2">
           <img
             src={media.studio}
-            alt="The fictional studio with arched mirrors and blush chairs"
+            alt="Illustrative studio interior with arched mirrors and blush chairs"
             className="aspect-[4/3] w-full rounded-md object-cover"
           />
           <div>
-            <div className="eyebrow">OUR IMAGINED BEGINNING</div>
+            <div className="eyebrow">THE BLUSH · BABA NAGAR</div>
             <h2 className="mt-3">
               A space for your
               <br />
               beautiful moments.
             </h2>
             <p className="mt-5 text-muted-foreground">
-              The Blush Bridal Studio is a fictional Indian beauty studio, imagined around a simple
-              idea: beauty appointments should feel as special as the moments they prepare you for.
+              The Blush Bridal Studio is based in Phool Bagh, Baba Nagar, Hyderabad. Contact us
+              for bridal makeup, mehendi and beauty service enquiries for your next occasion.
             </p>
             <p className="mt-4 text-muted-foreground">
-              From the intricate artistry of mehendi to a perfectly placed jasmine flower, our story
-              celebrates the little details of Indian weddings — and the individuality of every
-              bride.
+              From mehendi patterns to hairstyles and draping, every detail contributes to your
+              finished look. Share your outfit, traditions and preferences when you enquire.
             </p>
             <p className="demo-label mt-5">
-              This studio, its story and all imagery are portfolio demonstration content.
+              Photographs are illustrative inspiration, not images of our premises or actual clients.
             </p>
           </div>
         </div>
@@ -92,7 +91,7 @@ function About() {
             </h2>
             <p className="mt-5 text-muted-foreground">
               Whether it is a bridal celebration, a family occasion or a little time for yourself,
-              our imagined experience is designed around confidence, comfort and a look you love.
+              tell us what you have in mind. We can discuss the services and finishing touches for your occasion.
             </p>
           </div>
           <img

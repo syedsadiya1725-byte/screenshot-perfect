@@ -12,13 +12,14 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioShell, PageIntro } from "@/components/studio/shell";
-import { enquirySchema, enquiryText, serviceChoices, placeholderWhatsAppUrl } from "@/lib/enquiry";
+import { enquirySchema, enquiryText, serviceChoices } from "@/lib/enquiry";
+import { studioContact, whatsAppUrl, mapsUrl } from "@/lib/studio-contact";
 import { studioHead } from "@/lib/studio-head";
 export const Route = createFileRoute("/contact")({
   head: () =>
     studioHead(
       "Contact & Enquiries",
-      "Prepare a demonstration bridal or beauty enquiry. Contact details are placeholders; no enquiry is sent and no real appointment is booked.",
+      "Contact The Blush Bridal Studio in Phool Bagh, Baba Nagar, Hyderabad by phone, WhatsApp, email or Instagram. The website form is download-only, not a booking service.",
     ),
   component: Contact,
 });
@@ -69,17 +70,17 @@ function Contact() {
   return (
     <StudioShell>
       <PageIntro
-        eyebrow="LET’S CREATE SOMETHING BEAUTIFUL"
-        title="Your beautiful journey starts here."
-        description="Tell us about the look you have in mind. This is a portfolio demonstration, not a live booking service."
+        eyebrow="VISIT · CALL · ENQUIRE"
+        title="Let’s talk about your occasion."
+        description="Contact our Hyderabad studio for bridal makeup, mehendi and beauty enquiries. Share your date and the look you have in mind."
       />
       <section className="section">
         <div className="container-studio grid gap-12 md:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 className="text-3xl">Make a demo enquiry.</h2>
+            <h2 className="text-3xl">Prepare your enquiry.</h2>
             <p className="mb-7 mt-3 text-xs text-muted-foreground">
-              Your details stay in your browser. Completing this form prepares a text file for you
-              to download; nothing is sent or stored.
+              This demo form prepares a text file for you to download; nothing is sent or stored.
+              To contact the studio directly, use WhatsApp, phone or email.
             </p>
             <form noValidate onSubmit={submit} className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
@@ -197,60 +198,69 @@ function Contact() {
           </div>
           <aside className="md:border-l md:pl-10">
             <div className="eyebrow">STUDIO DETAILS</div>
-            <h2 className="mt-3 text-3xl">A little closer to The Blush.</h2>
+            <h2 className="mt-3 text-3xl">The Blush, Hyderabad.</h2>
             <p className="mb-7 mt-3 text-xs text-muted-foreground">
-              All contact details below are clearly marked placeholders, not real business
-              information.
+              Discuss your occasion with us, or get directions to Phool Bagh, Baba Nagar.
             </p>
             <div className="space-y-6">
               {[
                 {
                   Icon: Phone,
-                  label: "Phone · Placeholder",
-                  text: "+91 00000 00000 — not a working number",
+                  label: "Phone",
+                  text: studioContact.phone,
+                  href: studioContact.phoneUrl,
+                  external: false,
                 },
                 {
                   Icon: Mail,
-                  label: "Email · Placeholder",
-                  text: "hello@theblush.example — not a working email",
+                  label: "Email",
+                  text: studioContact.email,
+                  href: studioContact.emailUrl,
+                  external: false,
                 },
                 {
                   Icon: MapPin,
-                  label: "Address · Placeholder",
-                  text: "Studio address, city, India — not provided",
+                  label: "Address",
+                  text: studioContact.address,
+                  href: mapsUrl,
+                  external: true,
                 },
                 {
                   Icon: Instagram,
-                  label: "Instagram · Placeholder",
-                  text: "No studio account connected",
+                  label: "Instagram",
+                  text: studioContact.instagram,
+                  href: studioContact.instagramUrl,
+                  external: true,
                 },
-              ].map(({ Icon, label, text }) => (
+              ].map(({ Icon, label, text, href, external }) => (
                 <div key={label} className="flex gap-4">
                   <Icon size={19} strokeWidth={1.5} className="mt-1 shrink-0 text-gold" />
                   <div>
                     <h3 className="font-sans text-xs font-medium">{label}</h3>
-                    <p className="mt-1 text-xs text-muted-foreground">{text}</p>
+                    <a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} className="contact-link mt-1 inline-block text-xs text-muted-foreground">{text}</a>
                   </div>
                 </div>
               ))}
             </div>
             <div className="mt-8 border-t pt-6">
               <Button asChild variant="editorial" className="w-full">
-                <a href={placeholderWhatsAppUrl()} target="_blank" rel="noopener noreferrer">
+                <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer">
                   <MessageCircle /> WhatsApp Enquiry <ArrowUpRight />
                 </a>
               </Button>
               <p className="demo-label mt-3">
-                Opens WhatsApp with placeholder +91 00000 00000. This number is not connected to a
-                business and cannot receive enquiries.
+                Opens WhatsApp with a prepared message. You choose when to send it.
               </p>
             </div>
-            <div className="mt-7 flex min-h-44 flex-col items-center justify-center border border-dashed bg-muted p-6 text-center">
+            <div className="mt-7 border-t pt-6">
               <MapPin size={26} strokeWidth={1} className="text-gold" />
-              <h3 className="mt-3 text-xl">Google Maps · Placeholder</h3>
+              <h3 className="mt-3 text-xl">Find us in Baba Nagar.</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                No real studio location has been provided.
+                {studioContact.address}
               </p>
+              <Button asChild variant="link" className="mt-3 px-0">
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight /></a>
+              </Button>
             </div>
           </aside>
         </div>

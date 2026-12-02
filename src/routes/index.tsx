@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     studioHead(
       "Your Beauty, Our Art.",
-      "Discover a luxury Indian bridal, mehendi and beauty studio. A fictional portfolio demonstration with sample services and prices.",
+      "The Blush Bridal Studio in Hyderabad offers bridal makeup, mehendi and beauty enquiries. Explore illustrative looks and clearly labelled demo prices.",
       media.hero,
     ),
   component: Index,
@@ -33,8 +33,8 @@ function Index() {
           </h1>
           <div className="hero-tagline">Your Beauty, Our Art.</div>
           <p className="hero-description">
-            Where timeless traditions meet modern elegance. Beautifully personalised bridal and
-            beauty experiences, made just for you.
+            Bridal makeup, mehendi and beauty care in Hyderabad. Tell us about your celebration,
+            your traditions and the look you love.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Button asChild variant="studio">
@@ -44,12 +44,12 @@ function Index() {
             </Button>
             <Button asChild variant="editorial">
               <Link to="/contact">
-                Book an Appointment <ArrowRight />
+                Enquire with Us <ArrowRight />
               </Link>
             </Button>
           </div>
           <div className="hero-note">
-            <Flower2 size={14} className="text-gold" /> A fictional studio. A beautiful possibility.
+            <Flower2 size={14} className="text-gold" /> Phool Bagh · Baba Nagar · Hyderabad
           </div>
         </div>
       </section>
@@ -75,8 +75,8 @@ function Index() {
         <div className="container-studio">
           <SectionHeading
             eyebrow="THE ART OF FEELING BEAUTIFUL"
-            title="A little blush. A lot of beauty."
-            description="From your once-in-a-lifetime moments to your everyday glow, discover care that celebrates you."
+            title="Bridal, mehendi & beauty care."
+            description="Explore services for your wedding celebrations, family occasions and everyday beauty routine."
           />
           <div className="grid gap-9 md:grid-cols-3">
             {featured.map((s) => (
@@ -106,7 +106,7 @@ function Index() {
           <div className="image-frame">
             <img
               src={media.studio}
-              alt="Blush pink makeup chairs and gold arched mirrors in the fictional studio"
+              alt="Illustrative studio interior with blush makeup chairs and gold arched mirrors"
               loading="lazy"
               className="aspect-[4/3] w-full object-cover"
             />
@@ -119,8 +119,8 @@ function Index() {
               Our wholehearted care.
             </h2>
             <p className="mt-5 text-sm text-muted-foreground">
-              Beauty is personal. At The Blush, our imagined studio brings together attentive care,
-              thoughtful artistry and the warmth of Indian traditions.
+              Your occasion starts with a conversation. Share your outfit, jewellery and preferred
+              finish so we can discuss a look that feels right for you.
             </p>
             <div className="mt-6 grid grid-cols-2 gap-5">
               {[
@@ -148,7 +148,7 @@ function Index() {
           <SectionHeading
             eyebrow="THE BLUSH EDIT"
             title="Beauty, in the details."
-            description="A glimpse of our bridal-inspired world. All imagery is created for this demonstration."
+            description="Explore bridal makeup, mehendi and hairstyles. These illustrative looks are inspiration, not actual client photographs."
           />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {gallery.slice(0, 4).map((g) => (
@@ -169,9 +169,9 @@ function Index() {
       <section className="section bg-secondary">
         <div className="container-studio">
           <SectionHeading
-            eyebrow="WORDS FROM OUR IMAGINED BRIDES"
-            title="Little notes. Beautiful feelings."
-            description="Sample testimonials for this fictional studio — not genuine customer reviews."
+            eyebrow="SAMPLE TESTIMONIALS"
+            title="Notes on the bridal experience."
+            description="Illustrative testimonials only — these are fictional examples, not genuine customer reviews."
           />
           <div className="grid gap-7 md:grid-cols-3">
             {[

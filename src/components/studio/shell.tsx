@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { ArrowRight, Flower2, Menu, X, Heart, Instagram } from "lucide-react";
+import { ArrowRight, Flower2, Menu, X, Instagram, Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { studioContact, whatsAppUrl, mapsUrl } from "@/lib/studio-contact";
 const links = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
@@ -41,7 +42,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
           </nav>
           <Button variant="studio" asChild className="hidden lg:inline-flex">
             <Link to="/contact">
-              Book an Appointment <ArrowRight />
+              Enquire with Us <ArrowRight />
             </Link>
           </Button>
           <Button
@@ -74,7 +75,7 @@ export function StudioShell({ children }: { children: ReactNode }) {
             ))}
             <Button asChild variant="studio" className="mt-4 w-full">
               <Link to="/contact" onClick={() => setOpen(false)}>
-                Book an Appointment <ArrowRight />
+                Enquire with Us <ArrowRight />
               </Link>
             </Button>
           </nav>
@@ -110,22 +111,18 @@ export function StudioShell({ children }: { children: ReactNode }) {
               <Link to="/contact" className="inline-flex items-center gap-2 text-xs text-primary">
                 Make an enquiry <ArrowRight size={14} />
               </Link>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Location & contact details are placeholders.
-              </p>
-              <Link
-                to="/contact"
-                className="mt-3 inline-flex items-center gap-2 text-xs text-muted-foreground"
-              >
-                <Instagram size={15} /> Instagram · not connected
-              </Link>
+              <div className="mt-4 space-y-3 text-xs text-muted-foreground">
+                <a href={studioContact.phoneUrl} className="contact-link flex items-start gap-2"><Phone size={15} className="shrink-0" />{studioContact.phone}</a>
+                <a href={studioContact.emailUrl} className="contact-link flex items-start gap-2"><Mail size={15} className="shrink-0" />{studioContact.email}</a>
+                <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="contact-link flex items-start gap-2"><MapPin size={15} className="shrink-0" />{studioContact.address}</a>
+                <a href={studioContact.instagramUrl} target="_blank" rel="noopener noreferrer" className="contact-link flex items-start gap-2"><Instagram size={15} className="shrink-0" />{studioContact.instagram}</a>
+                <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer" className="contact-link flex items-center gap-2 text-primary"><MessageCircle size={15} />WhatsApp Enquiry</a>
+              </div>
             </div>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t pt-5 text-[10px] text-muted-foreground">
-            <span>© 2026 The Blush Bridal Studio · Fictional portfolio demonstration</span>
-            <span className="flex items-center gap-1">
-              Created with care <Heart size={11} />
-            </span>
+            <span>© 2026 The Blush Bridal Studio · Hyderabad</span>
+            <span>Demo prices · Sample testimonials · Illustrative imagery</span>
           </div>
         </div>
       </footer>
@@ -171,17 +168,17 @@ export function ContactBand() {
   return (
     <section className="bg-secondary py-14 text-center">
       <div className="container-studio">
-        <div className="eyebrow">YOUR NEXT BEAUTIFUL CHAPTER</div>
-        <h2 className="mt-3">Let’s make it unforgettable.</h2>
+        <div className="eyebrow">THE BLUSH · HYDERABAD</div>
+        <h2 className="mt-3">Have a date in mind?</h2>
         <p className="mt-3 text-xs text-muted-foreground">
-          A look that feels like you. A moment that stays with you.
+          Share your occasion and preferred look. Contact us for service details and availability.
         </p>
         <Button asChild variant="studio" className="mt-6">
-          <Link to="/contact">
-            Book an Appointment <ArrowRight />
-          </Link>
+          <a href={whatsAppUrl()} target="_blank" rel="noopener noreferrer">
+            <MessageCircle /> Enquire on WhatsApp <ArrowRight />
+          </a>
         </Button>
-        <p className="demo-label mt-3">Demo enquiry only · No actual appointment is booked</p>
+        <p className="demo-label mt-3">Sending an enquiry does not confirm an appointment</p>
       </div>
     </section>
   );

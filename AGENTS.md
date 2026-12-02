@@ -35,5 +35,6 @@ use the editor.
 
 - Use a shared studio shell with typed TanStack links and separate content routes, so each page has independent metadata and navigation.
 - Keep service data and enquiry validation in browser-safe shared modules, so display and form choices use the same catalogue.
-- Handle demo enquiries as a client-side text-file download with explicit no-send/no-booking status, so the fictional portfolio never implies a live business integration.
+- Handle demo enquiries as a client-side text-file download with explicit no-send/no-booking status, so the form never implies a live booking integration.
+- Centralize public contact details and external enquiry destinations in a browser-safe shared module, so every page and test uses consistent business links.
 - Store generated photographs as asset pointers and keep visual rules in the global design system, so media stays hosted and presentation stays consistent.

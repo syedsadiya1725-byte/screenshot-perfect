@@ -30,8 +30,5 @@ export const enquirySchema = z.object({
 });
 export function enquiryText(input: unknown) {
   const data = enquirySchema.parse(input);
-  return `THE BLUSH BRIDAL STUDIO — DEMO ENQUIRY\n\nName: ${data.name}\nPhone: ${data.phone}\nService: ${data.service}\nMessage: ${data.message}\n\nPortfolio demonstration only. This enquiry has not been sent. No appointment is booked.`;
-}
-export function placeholderWhatsAppUrl() {
-  return `https://wa.me/910000000000?text=${encodeURIComponent("Hello, I would like to enquire about The Blush Bridal Studio. This is a portfolio demonstration.")}`;
+  return `THE BLUSH BRIDAL STUDIO — DEMO ENQUIRY\n\nName: ${data.name}\nPhone: ${data.phone}\nService: ${data.service}\nMessage: ${data.message}\n\nDownload-only demo form. This enquiry has not been sent. No appointment is booked.`;
 }

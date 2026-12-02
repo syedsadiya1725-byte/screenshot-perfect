@@ -79,7 +79,7 @@ function Gallery() {
         <DialogContent className="max-h-[92vh] max-w-2xl overflow-auto">
           <DialogTitle>{selected?.title}</DialogTitle>
           <DialogDescription>
-            {selected?.category} · Generated demonstration image, not real client work.
+            {selected?.category} · Illustrative demonstration image, not real client work.
           </DialogDescription>
           {selected && (
             <img

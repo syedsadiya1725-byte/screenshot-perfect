@@ -84,13 +84,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "The Blush Bridal Studio" },
       {
         name: "description",
-        content: "An elegant Indian bridal and beauty studio portfolio demonstration.",
+        content: "Bridal makeup, mehendi and beauty enquiries in Phool Bagh, Baba Nagar, Hyderabad.",
       },
 
       { property: "og:title", content: "The Blush Bridal Studio" },
       {
         property: "og:description",
-        content: "An elegant Indian bridal and beauty studio portfolio demonstration.",
+        content: "Bridal makeup, mehendi and beauty enquiries in Phool Bagh, Baba Nagar, Hyderabad.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -102,19 +102,19 @@
   font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 2.6px;
+  letter-spacing: 0;
   color: var(--gold);
 }
 .brand-name {
   font-family: var(--font-display);
   font-size: 27px;
   line-height: 1;
-  letter-spacing: 2px;
+  letter-spacing: 0;
 }
 .brand-sub {
   display: block;
   font-size: 8px;
-  letter-spacing: 3px;
+  letter-spacing: 0;
   margin-top: 8px;
 }
 .studio-nav {
@@ -314,6 +314,30 @@
 .demo-label {
   font-size: 10px;
   color: var(--muted-foreground);
+}
+.contact-link {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  text-underline-offset: 4px;
+  transition: color 160ms;
+}
+.contact-link:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .footer > .container-studio > .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer > .container-studio > .grid > :last-child {
+    grid-column: 1 / -1;
+    max-width: 440px;
+  }
 }
 @media (min-width: 1500px) {
   .hero {
