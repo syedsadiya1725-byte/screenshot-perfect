@@ -29,4 +29,8 @@ dist-ssr
 *.ntvs*
 *.njsproj
 *.sln
+# Environment secrets and Supabase temporary files
+.env
+.env.*
+supabase/.temp/
 *.sw?

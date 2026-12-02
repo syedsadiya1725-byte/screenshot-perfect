@@ -14,7 +14,59 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_users: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      enquiries: {
+        Row: {
+          created_at: string
+          enquiry_type: string
+          event_date: string | null
+          id: string
+          message: string
+          name: string
+          phone: string
+          service: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          enquiry_type?: string
+          event_date?: string | null
+          id?: string
+          message: string
+          name: string
+          phone: string
+          service: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          enquiry_type?: string
+          event_date?: string | null
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          service?: string
+          status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
