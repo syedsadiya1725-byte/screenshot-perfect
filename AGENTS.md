@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Use a shared studio shell with typed TanStack links and separate content routes, so each page has independent metadata and navigation.
+- Keep service data and enquiry validation in browser-safe shared modules, so display and form choices use the same catalogue.
+- Handle demo enquiries as a client-side text-file download with explicit no-send/no-booking status, so the fictional portfolio never implies a live business integration.
+- Store generated photographs as asset pointers and keep visual rules in the global design system, so media stays hosted and presentation stays consistent.
