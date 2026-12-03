@@ -1,12 +1,17 @@
 import { describe, it, expect } from "vitest";
-import { enquirySchema, enquiryText } from "@/lib/enquiry";
+import { enquirySchema } from "@/lib/enquiry";
 const valid = {
   name: "Demo Visitor",
   phone: "9876543210",
   service: "Bridal Makeup",
+  enquiry_type: "general",
   message: "A bridal look for my wedding celebration.",
 };
-describe("Demo enquiry requirements", () => {
+const future = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+describe("Enquiry requirements", () => {
+  it("accepts a valid general enquiry", () => {
+    expect(enquirySchema.safeParse(valid).success).toBe(true);
+  });
   it("requires a name", () => {
     expect(enquirySchema.safeParse({ ...valid, name: "" }).success).toBe(false);
   });
@@ -19,12 +24,16 @@ describe("Demo enquiry requirements", () => {
   it("requires a message", () => {
     expect(enquirySchema.safeParse({ ...valid, message: "" }).success).toBe(false);
   });
-  it("handles valid enquiries without pretending to send or book", () => {
-    const text = enquiryText(valid);
-    expect(text).toContain(valid.message);
-    expect(text).toContain("This enquiry has not been sent. No appointment is booked.");
+  it("requires an event date for booking requests", () => {
+    expect(enquirySchema.safeParse({ ...valid, enquiry_type: "booking" }).success).toBe(false);
+    expect(
+      enquirySchema.safeParse({ ...valid, enquiry_type: "booking", event_date: future }).success,
+    ).toBe(true);
   });
-  it("validates again before preparing a file", () => {
-    expect(() => enquiryText({ ...valid, phone: "invalid" })).toThrow();
+  it("rejects past event dates for bookings", () => {
+    expect(
+      enquirySchema.safeParse({ ...valid, enquiry_type: "booking", event_date: "2000-01-01" })
+        .success,
+    ).toBe(false);
   });
 });
